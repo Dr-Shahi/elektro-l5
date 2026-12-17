@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektro-L5 Full Disk</title>
+<style>
+:root{
+  --bg:#070b14; --panel:#0d1424; --panel2:#111a2e; --line:#1e2b45;
+  --text:#e6ecf7; --muted:#8c9dbb; --accent:#4cc2ff; --accent2:#2a7fb0;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:linear-gradient(#0a1020,#070b14)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:16px}
+h1{margin:0;font-size:1.55rem;font-weight:650;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:.92rem;margin-top:2px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.9rem}
+nav a:hover{color:var(--text);border-color:var(--accent2)}
+section{padding:28px 0 8px}
+h2{font-size:1.15rem;margin:0 0 12px;font-weight:600}
+.stage{position:relative;background:radial-gradient(circle at 50% 45%,#0f1b33 0,#070b14 70%);
+  border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stage img{display:block;margin:0 auto;width:100%;max-width:min(760px,72vh);aspect-ratio:1/1;object-fit:contain;border-radius:8px;background:#000}
+.cap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:10px}
+.when{font-size:1.05rem;font-weight:600}
+.when small{color:var(--muted);font-weight:400;margin-left:8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,.btn{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);
+  border-radius:8px;padding:7px 14px;cursor:pointer;text-decoration:none;font-size:.92rem}
+button:hover,select:hover,.btn:hover{border-color:var(--accent2)}
+button:disabled{opacity:.4;cursor:default}
+button.primary{background:var(--accent2);border-color:var(--accent2);color:#fff;min-width:88px}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.anim-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+input[type=range]{flex:1 1 220px;accent-color:var(--accent)}
+.status{color:var(--muted);font-size:.88rem;min-height:1.3em;margin-top:6px}
+.day{margin:20px 0 6px;font-size:.95rem;color:var(--muted);font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:inherit}
+.card:hover{border-color:var(--accent2)}
+.card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#000}
+.card span{display:block;padding:6px 10px;font-size:.85rem;color:var(--muted)}
+.empty{padding:40px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{margin:40px 0 30px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:14px}
+#lb{position:fixed;inset:0;background:rgba(3,6,12,.94);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:10;padding:12px}
+#lb.open{display:flex}
+#lb img{max-width:min(96vw,92vh);max-height:82vh;object-fit:contain;border-radius:6px;background:#000}
+#lb .bar{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap;justify-content:center}
+@media (max-width:520px){h1{font-size:1.25rem}.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Elektro-L5 &middot; Full-disk Earth</h1>
+      <div class="sub">Colour + infrared merge, received at home with an RTL-SDR. All times IST.</div>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#latest">Latest</a><a href="#animation">Animation</a><a href="#gallery">Gallery</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="latest" aria-labelledby="h-latest">
+    <h2 id="h-latest">Latest image</h2>
+    <div class="stage"><img id="latestImg" alt="Latest Elektro-L5 full-disk image"></div>
+    <div class="cap">
+      <div class="when" id="latestWhen"></div>
+      <div class="btns">
+        <button id="lPrev">&larr; Older</button>
+        <button id="lNext">Newer &rarr;</button>
+        <a class="btn" id="lOpen" target="_blank" rel="noopener">Full size</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="animation" aria-labelledby="h-anim">
+    <h2 id="h-anim">Animation</h2>
+    <div class="stage"><img id="animImg" alt="Animated sequence of Elektro-L5 images"></div>
+    <div class="cap"><div class="when" id="animWhen"></div></div>
+    <div class="anim-controls">
+      <button class="primary" id="play">Play</button>
+      <label>Frames
+        <select id="frames">
+          <option value="8">Last 8 (1 day)</option>
+          <option value="16" selected>Last 16 (2 days)</option>
+          <option value="24">Last 24 (3 days)</option>
+          <option value="56">Last 56 (a week)</option>
+          <option value="0">All</option>
+        </select>
+      </label>
+      <label>Speed
+        <select id="speed">
+          <option value="900">Slow</option>
+          <option value="500" selected>Normal</option>
+          <option value="250">Fast</option>
+        </select>
+      </label>
+      <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Frame">
+    </div>
+    <div class="status" id="animStatus"></div>
+  </section>
+
+  <section id="gallery" aria-labelledby="h-gal">
+    <h2 id="h-gal">Gallery <span id="count" style="color:var(--muted);font-weight:400;font-size:.9rem"></span></h2>
+    <div id="galleryBody"></div>
+  </section>
+</main>
+
+<div class="wrap"><footer>
+  Images are decoded from the Elektro-L5 LRIT downlink (1691 MHz) using SatDump.
+  <span id="gen"></span>
+</footer></div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <img id="lbImg" alt="">
+  <div class="bar">
+    <button id="lbPrev">&larr; Older</button>
+    <span id="lbWhen"></span>
+    <button id="lbNext">Newer &rarr;</button>
+    <a class="btn" id="lbOpen" target="_blank" rel="noopener">Full size</a>
+    <button id="lbClose">Close</button>
+  </div>
+</div>
+
+<script src="images.js"></script>
+<script>
+(function(){
+  var data = (window.ELEKTRO && window.ELEKTRO.images) ? window.ELEKTRO.images.slice() : [];
+  data.sort(function(a,b){ return (a.d+a.t) < (b.d+b.t) ? -1 : 1; });
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function $(id){return document.getElementById(id);}
+  function dayLabel(d){
+    var p=d.split("-"), y=+p[0], m=+p[1], dd=+p[2];
+    return DOW[new Date(Date.UTC(y,m-1,dd)).getUTCDay()]+" "+dd+" "+MON[m-1]+" "+y;
+  }
+  function timeLabel(t){ return t.slice(0,2)+":"+t.slice(2,4)+" IST"; }
+  function when(it){ return dayLabel(it.d)+", "+timeLabel(it.t); }
+
+  if (!data.length){
+    document.querySelector("main").innerHTML =
+      '<div class="empty" style="margin-top:28px">No images yet. They appear here after the next capture session.</div>';
+    return;
+  }
+  if (window.ELEKTRO.generated) $("gen").textContent = "Page updated " + window.ELEKTRO.generated + ".";
+  $("count").textContent = "(" + data.length + " images)";
+
+  /* ---------- Latest ---------- */
+  var li = data.length-1;
+  function showLatest(){
+    var it=data[li];
+    $("latestImg").src=it.f;
+    $("latestWhen").innerHTML=when(it)+(li===data.length-1?'<small>newest</small>':'');
+    $("lOpen").href=it.f;
+    $("lPrev").disabled = li===0;
+    $("lNext").disabled = li===data.length-1;
+  }
+  $("lPrev").onclick=function(){ if(li>0){li--;showLatest();} };
+  $("lNext").onclick=function(){ if(li<data.length-1){li++;showLatest();} };
+  showLatest();
+
+  /* ---------- Animation ---------- */
+  var frames=[], pre=[], ai=0, timer=null, loaded=0;
+  function buildAnim(){
+    stop();
+    var n=+$("frames").value;
+    frames = n>0 ? data.slice(-n) : data.slice();
+    pre=[]; loaded=0;
+    $("scrub").max=Math.max(frames.length-1,0);
+    $("scrub").value=0; ai=0;
+    $("animStatus").textContent="Loading 0 / "+frames.length+" frames\u2026";
+    frames.forEach(function(it,i){
+      var im=new Image();
+      im.onload=im.onerror=function(){
+        loaded++;
+        $("animStatus").textContent = loaded<frames.length ? "Loading "+loaded+" / "+frames.length+" frames\u2026"
+                                                          : frames.length+" frames ready";
+      };
+      im.src=it.f; pre[i]=im;
+    });
+    showFrame(0);
+  }
+  function showFrame(i){
+    if(!frames.length) return;
+    ai=i; var it=frames[i];
+    $("animImg").src=it.f;
+    $("animWhen").textContent=when(it);
+    $("scrub").value=i;
+  }
+  function tick(){ showFrame((ai+1)%frames.length); }
+  function start(){ if(timer||frames.length<2) return; timer=setInterval(tick,+$("speed").value); $("play").textContent="Pause"; }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} $("play").textContent="Play"; }
+  $("play").onclick=function(){ timer?stop():start(); };
+  $("speed").onchange=function(){ if(timer){stop();start();} };
+  $("frames").onchange=buildAnim;
+  $("scrub").oninput=function(){ stop(); showFrame(+this.value); };
+  buildAnim();
+
+  /* ---------- Gallery ---------- */
+  var order=[], body=$("galleryBody"), curDay=null, grid=null;
+  for (var i=data.length-1;i>=0;i--){ order.push(i); }
+  order.forEach(function(idx){
+    var it=data[idx];
+    if(it.d!==curDay){
+      curDay=it.d;
+      var h=document.createElement("div"); h.className="day"; h.textContent=dayLabel(it.d);
+      grid=document.createElement("div"); grid.className="grid";
+      body.appendChild(h); body.appendChild(grid);
+    }
+    var b=document.createElement("button"); b.className="card"; b.type="button";
+    b.setAttribute("aria-label","Open image "+when(it));
+    b.innerHTML='<img loading="lazy" decoding="async" alt=""><span></span>';
+    b.firstChild.src=it.f; b.lastChild.textContent=timeLabel(it.t);
+    b.onclick=function(){ openLb(idx); };
+    grid.appendChild(b);
+  });
+
+  /* ---------- Lightbox ---------- */
+  var lb=$("lb"), lbi=0;
+  function showLb(){
+    var it=data[lbi];
+    $("lbImg").src=it.f; $("lbImg").alt=when(it);
+    $("lbWhen").textContent=when(it); $("lbOpen").href=it.f;
+    $("lbPrev").disabled=lbi===0; $("lbNext").disabled=lbi===data.length-1;
+  }
+  function openLb(i){ lbi=i; showLb(); lb.classList.add("open"); $("lbClose").focus(); }
+  function closeLb(){ lb.classList.remove("open"); }
+  $("lbPrev").onclick=function(){ if(lbi>0){lbi--;showLb();} };
+  $("lbNext").onclick=function(){ if(lbi<data.length-1){lbi++;showLb();} };
+  $("lbClose").onclick=closeLb;
+  lb.addEventListener("click",function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener("keydown",function(e){
+    if(!lb.classList.contains("open")) return;
+    if(e.key==="Escape") closeLb();
+    if(e.key==="ArrowLeft") $("lbPrev").click();
+    if(e.key==="ArrowRight") $("lbNext").click();
+  });
+})();
+</script>
+</body>
+</html>
